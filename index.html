@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IM101 Advanced Database Systems | Final Exam Review</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-eye-care: #f4f6f8;
+      --card-bg: #ffffff;
+      --text-primary: #2c3e50;
+      --text-secondary: #546e7a;
+      --correct-green: #198754;
+      --wrong-red: #dc3545;
+      --accent: #3d8bfd;
+    }
+
+    body {
+      background-color: var(--bg-eye-care);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    .quiz-header {
+      background: linear-gradient(135deg, #3d8bfd, #1a5bb5);
+      color: white;
+      padding: 2rem 0;
+      margin-bottom: 2rem;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s;
+    }
+
+    .question-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .form-check-input:checked {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .highlight-correct {
+      color: var(--correct-green) !important;
+      font-weight: 600;
+      background: rgba(25, 135, 84, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .highlight-wrong {
+      color: var(--wrong-red) !important;
+      font-weight: 600;
+      background: rgba(220, 53, 69, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-decoration: line-through;
+    }
+
+    .explanation-box {
+      background: #f8f9fa;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      margin-top: 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      display: none; /* Hidden until submit */
+    }
+
+    .score-display {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 2rem;
+      display: none;
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      border: none;
+      padding: 12px 32px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .btn-submit:hover { background: #2a6fdb; transform: scale(1.02); }
+
+    .section-title {
+      border-bottom: 2px solid #e0e6ed;
+      padding-bottom: 0.5rem;
+      margin: 2rem 0 1rem 0;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-header text-center">
+    <div class="container">
+      <h1 class="fw-bold mb-1">IM101: Advanced Database Systems</h1>
+      <p class="mb-0 opacity-75">Midterm to Final Review Quiz • 50 Questions</p>
+    </div>
+  </div>
+
+  <div class="container" id="quiz-container">
+    <form id="quiz-form">
+      <!-- Questions will be injected here by JS -->
+    </form>
+
+    <div class="text-center my-4">
+      <button type="button" class="btn btn-submit text-white" onclick="submitQuiz()">Submit Answers & Review</button>
+    </div>
+
+    <div id="score-section" class="score-display text-center">
+      <h2 class="mb-2">Your Score</h2>
+      <h1 class="display-4 fw-bold text-primary" id="score-value">0 / 50</h1>
+      <p class="text-secondary" id="score-message">Review the explanations below to strengthen your understanding.</p>
+      <button class="btn btn-outline-primary mt-2" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Go to First Question</button>
+    </div>
+
+    <div id="explanations-section" class="mt-4">
+      <!-- Explanations injected here -->
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ================= DATA =================
+    const quizData = [
+      // MULTIPLE CHOICE (1-25)
+      { id: 1, type: 'mc', q: "Who introduced the Relational Model in 1970?", opts: ["Bill Gates", "Edgar F. Codd", "Larry Ellison", "Mark Zuckerberg"], ans: "B", exp: "Edgar F. Codd published the foundational paper for the Relational Model in 1970 while at IBM, shifting databases from hierarchical/tree structures to tables (rows/columns) managed via SQL." },
+      { id: 2, type: 'mc', q: "Which database model arranges data in a tree-like parent-child structure?", opts: ["Relational", "Network", "Hierarchical", "NoSQL"], ans: "C", exp: "Hierarchical databases (e.g., IBM's IMS, 1966) organize records in a strict tree format where each child has exactly one parent, similar to a folder system." },
+      { id: 3, type: 'mc', q: "What does SQL stand for?", opts: ["Simple Query Language", "Structured Question List", "Structured Query Language", "System Query Logic"], ans: "C", exp: "SQL (Structured Query Language) became the standardized language in the 1980s for creating, querying, and managing relational databases." },
+      { id: 4, type: 'mc', q: "Which of the following is a NoSQL database?", opts: ["MySQL", "Oracle", "MongoDB", "PostgreSQL"], ans: "C", exp: "MongoDB is a document-oriented NoSQL database designed for flexible, unstructured, or semi-structured data, unlike RDBMS which use rigid table schemas." },
+      { id: 5, type: 'mc', q: "In the 2010s, what type of databases became popular due to cloud computing?", opts: ["Hierarchical", "Cloud-based Managed DBs", "Network", "Flat-file"], ans: "B", exp: "Cloud databases like Amazon RDS, Azure SQL, and Google BigQuery emerged to handle automatic scaling, backups, and distributed storage without manual server management." },
+      { id: 6, type: 'mc', q: "Which SQL command removes duplicate values from a result set?", opts: ["UNIQUE", "DISTINCT", "DIFFERENT", "SEPARATE"], ans: "B", exp: "DISTINCT filters out duplicate rows in the SELECT output, ensuring each returned record is unique without altering the actual table data." },
+      { id: 7, type: 'mc', q: "What does ORDER BY do?", opts: ["Filters rows", "Sorts results ASC/DESC", "Groups rows", "Limits rows"], ans: "B", exp: "ORDER BY sorts the final result set. You can chain multiple columns (e.g., ORDER BY last_name ASC, first_name DESC) for hierarchical sorting." },
+      { id: 8, type: 'mc', q: "Which wildcard matches any string of any length?", opts: ["_", "*", "%", "#"], ans: "C", exp: "The % wildcard represents zero, one, or multiple characters. Used with LIKE (e.g., WHERE title LIKE '%the%') to find partial matches." },
+      { id: 9, type: 'mc', q: "What does COUNT(*) return?", opts: ["Unique values", "Total rows in table", "Sum of values", "Average value"], ans: "B", exp: "COUNT(*) counts every row regardless of NULLs or data types. COUNT(column) only counts non-NULL values in that specific column." },
+      { id: 10, type: 'mc', q: "Which clause groups rows with identical values?", opts: ["ORDER BY", "GROUP BY", "HAVING", "DISTINCT"], ans: "B", exp: "GROUP BY clusters rows sharing the same value in specified columns, enabling aggregate functions like SUM(), AVG(), or COUNT() per group." },
+      { id: 11, type: 'mc', q: "What is LIMIT used for?", opts: ["Filter rows", "Control returned row count", "Sort data", "Join tables"], ans: "B", exp: "LIMIT restricts output size. LIMIT 5 shows first 5 rows. LIMIT 5, 50 skips 5 rows then returns 50, useful for pagination." },
+      { id: 12, type: 'mc', q: "Which operator checks if a value falls within a range?", opts: ["IN", "BETWEEN", "WITHIN", "RANGE"], ans: "B", exp: "BETWEEN is cleaner and more efficient than chaining >= AND <=. Example: WHERE year BETWEEN 2004 AND 2015 includes both endpoints." },
+      { id: 13, type: 'mc', q: "What does CASE allow in SQL?", opts: ["Conditional logic in queries", "Database switching", "Case-sensitive matching", "Type conversion"], ans: "A", exp: "CASE...WHEN...THEN...END acts like an if-else block inside a query, enabling dynamic value assignment based on conditions without modifying raw data." },
+      { id: 14, type: 'mc', q: "Which function converts a string to uppercase?", opts: ["TOUPPER()", "UPPER()", "CAPITALIZE()", "UCASE()"], ans: "B", exp: "UPPER() standardizes text for consistent filtering or display. LOWER() does the opposite. Critical when comparing messy user input." },
+      { id: 15, type: 'mc', q: "What does CONCAT() do?", opts: ["Counts characters", "Combines strings", "Converts to lowercase", "Extracts substring"], ans: "B", exp: "CONCAT(first, ' ', last) merges fragmented columns into a single readable string, essential for cleaning split names or addresses." },
+      { id: 16, type: 'mc', q: "Which principle reduces data redundancy?", opts: ["Partitioning", "Normalization", "Indexing", "Clustering"], ans: "B", exp: "Normalization organizes data into related tables to eliminate duplicate storage and prevent update anomalies (1NF, 2NF, 3NF, etc.)." },
+      { id: 17, type: 'mc', q: "Which DB is optimized for time-indexed data?", opts: ["Graph", "Spatial", "Time-Series", "In-Memory"], ans: "C", exp: "Time-Series databases (e.g., InfluxDB) are built for IoT sensors, financial ticks, or system logs where data points are timestamp-ordered." },
+      { id: 18, type: 'mc', q: "Which aggregate returns the smallest value?", opts: ["LEAST()", "SMALL()", "MIN()", "BOTTOM()"], ans: "C", exp: "MIN() scans the column and returns the lowest numeric, date, or alphabetical value. MAX() does the opposite." },
+      { id: 19, type: 'mc', q: "Purpose of a junction table?", opts: ["Store backups", "Handle many-to-many relationships", "Speed up queries", "Encrypt data"], ans: "B", exp: "Junction tables break many-to-many links (e.g., Users ↔ Photos) into two one-to-many relationships, preventing massive data duplication." },
+      { id: 20, type: 'mc', q: "Which procedure parameter returns a value to the caller?", opts: ["IN", "OUT", "INOUT", "RETURN"], ans: "B", exp: "OUT parameters are placeholders that receive computed values from inside the procedure and pass them back to the calling script/session." },
+      { id: 21, type: 'mc', q: "Keyword to temporarily change delimiter in MySQL?", opts: ["CHANGE", "DELIMITER", "SET", "ALTER"], ans: "B", exp: "DELIMITER $$ tells MySQL to ignore semicolons inside the procedure body until it hits $$, preventing premature execution during creation." },
+      { id: 22, type: 'mc', q: "Statement to assign value to a variable in a procedure?", opts: ["ASSIGN", "LET", "SET", "VALUE"], ans: "C", exp: "SET var_name = value; or SELECT column INTO var_name FROM table; are standard ways to store/query results inside stored procedures." },
+      { id: 23, type: 'mc', q: "What does an ERD represent?", opts: ["Entity Relationship Diagram", "Extended Relational DB", "External Reference Data", "Encrypted Record Directory"], ans: "A", exp: "ERDs visually map entities (tables), attributes (columns), and relationships (PK/FK links) before physical database implementation." },
+      { id: 24, type: 'mc', q: "Command to add new records?", opts: ["ADD RECORD", "INSERT INTO", "CREATE ROW", "APPEND"], ans: "B", exp: "INSERT INTO table (cols) VALUES (vals); is the standard DML command for adding new rows to a table." },
+      { id: 25, type: 'mc', q: "Default homepage file in PHP?", opts: ["home.php", "main.php", "index.php", "default.php"], ans: "C", exp: "Web servers automatically look for index.php (or index.html) as the default entry point when a directory is requested without a specific file." },
+
+      // TRUE/FALSE (26-35) - Exactly 3 FALSE: 28, 31, 35
+      { id: 26, type: 'tf', q: "Edgar F. Codd introduced the Relational Model in 1970.", ans: true, exp: "TRUE. His 1970 paper 'A Relational Model of Data for Large Shared Data Banks' revolutionized data storage from hierarchical trees to tables." },
+      { id: 27, type: 'tf', q: "Hierarchical databases arrange data in a tree-like parent-child structure.", ans: true, exp: "TRUE. Early systems like IBM's IMS used strict parent-child nodes, which were fast for predefined paths but inflexible for complex queries." },
+      { id: 28, type: 'tf', q: "The DISTINCT keyword permanently deletes duplicate records from a database table.", ans: false, exp: "FALSE. DISTINCT only filters the output of a SELECT query temporarily. It does NOT modify or delete data in the actual table." },
+      { id: 29, type: 'tf', q: "The LIMIT clause controls how many rows are returned in a SELECT query.", ans: true, exp: "TRUE. LIMIT is essential for pagination and performance, preventing the server from sending millions of rows at once." },
+      { id: 30, type: 'tf', q: "An OUT parameter in a stored procedure returns output values to the caller.", ans: true, exp: "TRUE. OUT acts as a return channel. The procedure calculates a value and stores it in the OUT variable for the calling script to read." },
+      { id: 31, type: 'tf', q: "Normalization increases data redundancy to improve query performance.", ans: false, exp: "FALSE. Normalization REDUCES redundancy to prevent anomalies. While it can sometimes require more JOINs, it ensures data integrity and saves storage." },
+      { id: 32, type: 'tf', q: "The LIKE operator with '%' matches any string of any length.", ans: true, exp: "TRUE. % is the multi-character wildcard. Example: '%test%' finds 'testing', 'test', 'my_test_case', etc." },
+      { id: 33, type: 'tf', q: "Junction tables handle many-to-many relationships between entities.", ans: true, exp: "TRUE. They store only foreign keys from both related tables, acting as a bridge to normalize complex relationships without duplicating data." },
+      { id: 34, type: 'tf', q: "DELIMITER changes the statement terminator when creating stored procedures.", ans: true, exp: "TRUE. MySQL uses ; by default. Changing it to $$ prevents the parser from executing partial procedure code during creation." },
+      { id: 35, type: 'tf', q: "The IN parameter in a stored procedure can both receive input and return modified values.", ans: false, exp: "FALSE. IN only receives input. INOUT is required if you want to pass a value in, modify it, and return it to the caller." },
+
+      // FILL IN THE BLANKS (36-50)
+      { id: 36, type: 'blank', q: "The wildcard character in SQL that matches exactly one character is ______.", ans: "_", exp: "The underscore (_) matches exactly ONE character. Example: 'C_t' matches 'Cat', 'Cut', but not 'Coat'." },
+      { id: 37, type: 'blank', q: "The SQL clause used to filter groups after aggregation is ______.", ans: "HAVING", exp: "WHERE filters rows BEFORE grouping. HAVING filters aggregated results AFTER GROUP BY (e.g., HAVING COUNT(*) > 5)." },
+      { id: 38, type: 'blank', q: "In MySQL, the keyword used to declare a local variable inside a stored procedure is ______.", ans: "DECLARE", exp: "Variables must be declared at the start of the procedure block using DECLARE var_name datatype DEFAULT value;" },
+      { id: 39, type: 'blank', q: "The database model that allows many-to-many relationships and was developed in 1969 is called ______ database.", ans: "Network", exp: "Network databases (CODASYL, 1969) improved on hierarchical models by allowing records to have multiple parents, enabling many-to-many links." },
+      { id: 40, type: 'blank', q: "The function that returns the number of characters in a string in SQL is ______.", ans: "LENGTH()", exp: "LENGTH() is used for data validation, e.g., ensuring zip codes or phone numbers match expected character counts." },
+      { id: 41, type: 'blank', q: "The PHP file that displays all authors in the web application is called ______.", ans: "all_author.php", exp: "As specified in the course materials, all_author.php serves as the dynamic listing page pulling data from the MySQL database." },
+      { id: 42, type: 'blank', q: "The front-end framework used for building responsive web applications in the course is ______.", ans: "Bootstrap", exp: "Bootstrap provides pre-built CSS/JS components (grids, navbars, cards) that integrate seamlessly with PHP for rapid UI development." },
+      { id: 43, type: 'blank', q: "The SQL command used to combine rows from two or more tables based on a related column is ______.", ans: "JOIN", exp: "JOIN (INNER, LEFT, RIGHT, CROSS) merges related data across tables using foreign/primary key relationships." },
+      { id: 44, type: 'blank', q: "A primary key that is made up of two or more columns is called a ______ key.", ans: "composite", exp: "A composite key uniquely identifies rows when a single column isn't enough. Example: (user_id, photo_id) in a junction table." },
+      { id: 45, type: 'blank', q: "The SQL statement used to insert new records into a table is ______.", ans: "INSERT INTO", exp: "INSERT INTO table_name (col1, col2) VALUES (val1, val2); is the standard DML command for adding data." },
+      { id: 46, type: 'blank', q: "The type of database that stores data in system memory (RAM) for faster access is called ______ database.", ans: "In-Memory", exp: "In-Memory databases (e.g., Redis) bypass disk I/O, making them ideal for caching, session storage, and real-time analytics." },
+      { id: 47, type: 'blank', q: "The conditional statement used inside stored procedures for decision-making is ______.", ans: "IF-ELSE", exp: "IF...THEN...ELSEIF...ELSE...END IF; allows procedures to execute different logic paths based on evaluated conditions." },
+      { id: 48, type: 'blank', q: "The default homepage file name for a PHP web application is ______.", ans: "index.php", exp: "index.php is the standard entry point. Web servers automatically route directory requests to this file." },
+      { id: 49, type: 'blank', q: "The markup language used for building the structure of a website is ______.", ans: "HTML", exp: "HTML (HyperText Markup Language) defines the skeleton and content structure, which PHP dynamically populates and CSS/Bootstrap styles." },
+      { id: 50, type: 'blank', q: "In the Instagram clone schema, the table that stores hashtags is called ______.", ans: "tags", exp: "The 'tags' table stores hashtag metadata. Junction tables link it to posts/users, keeping the schema normalized and efficient." }
+    ];
+
+    // ================= RENDER =================
+    const form = document.getElementById('quiz-form');
+    
+    function renderQuiz() {
+      let currentType = '';
+      let html = '';
+
+      quizData.forEach(item => {
+        if (item.type !== currentType) {
+          currentType = item.type;
+          const title = currentType === 'mc' ? 'I. MULTIPLE CHOICE (1-25)' : 
+                        currentType === 'tf' ? 'II. TRUE OR FALSE (26-35)' : 
+                        'III. FILL IN THE BLANKS (36-50)';
+          html += `<h3 class="section-title">${title}</h3>`;
+        }
+
+        html += `<div class="question-card p-3" id="q-card-${item.id}">
+          <p class="fw-semibold mb-3">${item.id}. ${item.q}</p>`;
+
+        if (item.type === 'mc') {
+          item.opts.forEach((opt, idx) => {
+            const letter = String.fromCharCode(65 + idx);
+            html += `
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="q${item.id}" id="q${item.id}_${letter}" value="${letter}">
+                <label class="form-check-label" for="q${item.id}_${letter}">${letter}. ${opt}</label>
+              </div>`;
+          });
+        } else if (item.type === 'tf') {
+          html += `
+            <div class="d-flex gap-4">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="q${item.id}" id="q${item.id}_true" value="true">
+                <label class="form-check-label" for="q${item.id}_true">TRUE</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="q${item.id}" id="q${item.id}_false" value="false">
+                <label class="form-check-label" for="q${item.id}_false">FALSE</label>
+              </div>
+            </div>`;
+        } else {
+          html += `<input type="text" class="form-control" name="q${item.id}" placeholder="Type your answer here...">`;
+        }
+
+        html += `<div class="explanation-box" id="exp-${item.id}"></div></div>`;
+      });
+
+      form.innerHTML = html;
+    }
+
+    // ================= SUBMIT LOGIC =================
+    function submitQuiz() {
+      let score = 0;
+      const expSection = document.getElementById('explanations-section');
+      expSection.innerHTML = '<h3 class="section-title mt-5">📖 Detailed Explanations</h3>';
+
+      quizData.forEach(item => {
+        let userAns = '';
+        let isCorrect = false;
+        const card = document.getElementById(`q-card-${item.id}`);
+        const expBox = document.getElementById(`exp-${item.id}`);
+
+        // Capture input
+        if (item.type === 'mc' || item.type === 'tf') {
+          const selected = document.querySelector(`input[name="q${item.id}"]:checked`);
+          userAns = selected ? selected.value : '';
+        } else {
+          userAns = document.querySelector(`input[name="q${item.id}"]`).value.trim();
+        }
+
+        // Check answer (case-insensitive for blanks)
+        if (item.type === 'blank') {
+          isCorrect = userAns.toLowerCase() === item.ans.toLowerCase();
+        } else {
+          isCorrect = userAns === String(item.ans);
+        }
+
+        if (isCorrect) score++;
+
+        // Apply Red/Green Styling
+        const inputs = card.querySelectorAll('input, label');
+        inputs.forEach(el => el.classList.remove('highlight-correct', 'highlight-wrong', 'text-muted'));
+
+        if (item.type === 'blank') {
+          const inputEl = card.querySelector('input');
+          inputEl.disabled = true;
+          if (isCorrect) {
+            inputEl.style.borderColor = 'var(--correct-green)';
+            inputEl.style.color = 'var(--correct-green)';
+            inputEl.style.fontWeight = 'bold';
+          } else {
+            inputEl.style.borderColor = 'var(--wrong-red)';
+            inputEl.style.color = 'var(--wrong-red)';
+            inputEl.classList.add('highlight-wrong');
+            // Show correct next to it
+            const correctTag = document.createElement('span');
+            correctTag.className = 'highlight-correct ms-2';
+            correctTag.textContent = `✅ Correct: ${item.ans}`;
+            inputEl.after(correctTag);
+          }
+        } else if (item.type === 'mc') {
+          card.querySelectorAll('.form-check').forEach(fc => {
+            const radio = fc.querySelector('input');
+            const label = fc.querySelector('label');
+            if (radio.value === String(item.ans)) {
+              label.classList.add('highlight-correct');
+            }
+            if (radio.checked && radio.value !== String(item.ans)) {
+              label.classList.add('highlight-wrong');
+            }
+            radio.disabled = true;
+          });
+        } else {
+          const trueLabel = card.querySelector('label[for$="_true"]');
+          const falseLabel = card.querySelector('label[for$="_false"]');
+          if (item.ans === true) trueLabel.classList.add('highlight-correct');
+          else falseLabel.classList.add('highlight-correct');
+          
+          const checked = card.querySelector('input:checked');
+          if (checked) {
+            const checkedLabel = card.querySelector(`label[for="${checked.id}"]`);
+            if (!isCorrect) checkedLabel.classList.add('highlight-wrong');
+          }
+          card.querySelectorAll('input').forEach(i => i.disabled = true);
+        }
+
+        // Show Explanation
+        expBox.innerHTML = `<strong>Q${item.id} Answer:</strong> ${item.ans}<br><em>💡 Explanation:</em> ${item.exp}`;
+        expBox.style.display = 'block';
+        expSection.appendChild(expBox.cloneNode(true)); // Clone to explanation section
+      });
+
+      // Update Score UI
+      document.getElementById('score-value').textContent = `${score} / 50`;
+      document.getElementById('score-section').style.display = 'block';
+      
+      // Scroll to score
+      document.getElementById('score-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize
+    renderQuiz();
+  </script>
+</body>
+</html>
